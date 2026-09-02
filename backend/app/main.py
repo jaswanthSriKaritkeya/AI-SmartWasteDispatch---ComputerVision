@@ -60,7 +60,7 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 def home():
 
     return {
-        "message" : "This thsi running Be Happy"
+        "message" : "This this running Be Happy :)"
     }
 
 class RegisterRequest(BaseModel):
@@ -747,4 +747,4 @@ def complete_task(
         "success": True,
         "message": "Collection completed",
         "report": report
-    }
+    }

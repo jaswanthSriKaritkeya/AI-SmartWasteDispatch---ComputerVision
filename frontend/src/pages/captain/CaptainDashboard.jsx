@@ -7,6 +7,7 @@ import RequestCard from '../../components/RequestCard';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import EmptyState from '../../components/EmptyState';
 import { Truck, AlertCircle, CheckCircle2 } from 'lucide-react';
+import RequestMap from '../../components/map/RequestMap';
 
 const CaptainDashboard = () => {
   const { user } = useContext(AuthContext);
@@ -49,6 +50,11 @@ const CaptainDashboard = () => {
     return () => clearInterval(interval);
   }, []);
 
+  const allMapRequests = [...requests];
+  if (activeTask) {
+    allMapRequests.push(activeTask);
+  }
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 min-h-[80vh]">
       <div className="mb-10 border-b border-gray-200 pb-6">
@@ -66,19 +72,26 @@ const CaptainDashboard = () => {
       </div>
 
       <div className="grid lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 space-y-6">
-          <h2 className="text-xl font-bold text-black border-b border-gray-200 pb-2">Current Assignment</h2>
-          {loading && !activeTask ? (
-            <LoadingSpinner text="Checking for active tasks..." />
-          ) : activeTask ? (
-            <ActiveTaskCard task={activeTask} onTaskUpdate={fetchDashboardData} />
-          ) : (
-            <EmptyState 
-              icon={CheckCircle2}
-              title="No active collection task" 
-              message="You are currently available. Check incoming dispatch requests." 
-            />
-          )}
+        <div className="lg:col-span-2 space-y-8">
+          <section>
+            <h2 className="text-xl font-bold text-black border-b border-gray-200 pb-2 mb-4">Collection Map</h2>
+            <RequestMap requests={allMapRequests} />
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-black border-b border-gray-200 pb-2 mb-4">Current Assignment</h2>
+            {loading && !activeTask ? (
+              <LoadingSpinner text="Checking for active tasks..." />
+            ) : activeTask ? (
+              <ActiveTaskCard task={activeTask} onTaskUpdate={fetchDashboardData} />
+            ) : (
+              <EmptyState 
+                icon={CheckCircle2}
+                title="No active collection task" 
+                message="You are currently available. Check incoming dispatch requests." 
+              />
+            )}
+          </section>
         </div>
 
         <div className="space-y-6">

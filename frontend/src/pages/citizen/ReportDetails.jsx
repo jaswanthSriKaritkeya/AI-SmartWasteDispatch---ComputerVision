@@ -6,6 +6,7 @@ import ReportStatusTimeline from '../../components/ReportStatusTimeline';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import ErrorMessage from '../../components/ErrorMessage';
 import { ArrowLeft, MapPin, Truck, AlertTriangle } from 'lucide-react';
+import RequestMap from '../../components/map/RequestMap';
 
 const ReportDetails = () => {
   const { reportId } = useParams();
@@ -98,6 +99,15 @@ const ReportDetails = () => {
             </div>
           </div>
         </div>
+
+        {report.location && report.location.latitude && report.location.longitude && (
+          <div className="mt-10 border-t border-gray-200 pt-6">
+            <h3 className="text-lg font-bold text-black mb-4">Report Location</h3>
+            <div className="h-64 sm:h-80">
+              <RequestMap requests={[report]} />
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
